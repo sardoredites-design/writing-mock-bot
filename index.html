@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing Mock Platform — IELTS & Multilevel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. BOSHLANG'ICH EKRAN: IMTIHON TANLASH -->
+  <div id="setup-screen" class="setup-overlay">
+    <div class="setup-card">
+      <div class="setup-header">
+        <div class="logo-badge">WRITING MOCK 1:1</div>
+        <h1>Qaysi imtihonni topshirasiz?</h1>
+        <p>Haqiqiy kompyuter imtihoni muhitida mashq qiling va natijani Telegram bot orqali ustozingizga yuboring.</p>
+      </div>
+
+      <div class="exam-choices">
+        <button type="button" class="exam-choice-btn active" data-exam="ielts">
+          <div class="choice-icon">🎓</div>
+          <div class="choice-info">
+            <strong>IELTS Writing Mock</strong>
+            <span>Part 1 (150+ so'z) &bull; Part 2 (250+ so'z) &bull; 60 daqiqa</span>
+          </div>
+        </button>
+
+        <button type="button" class="exam-choice-btn" data-exam="multilevel">
+          <div class="choice-icon">🇺🇿</div>
+          <div class="choice-info">
+            <strong>Multilevel Writing (CEFR)</strong>
+            <span>Task 1.1 (~50 so'z) &bull; Task 1.2 (~120-150 so'z) &bull; Task 2 (~180+ so'z)</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="setup-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="student-name">Ismingiz (O'quvchi)</label>
+            <input type="text" id="student-name" placeholder="Masalan: Sardorbek" />
+          </div>
+          <div class="form-group">
+            <label for="teacher-username">Ustozingiz Telegram username'i</label>
+            <input type="text" id="teacher-username" placeholder="@ustoz_username" />
+          </div>
+        </div>
+        <p class="hint-text">💡 Ustozingiz botga <code>/start</code> bosgan bo'lsa, yozganingiz avtomatik unga boradi. Bo'lmasa ham Imtihon ID orqali botdan olish mumkin.</p>
+      </div>
+
+      <button type="button" id="start-exam-btn" class="primary-btn">Imtihonni Boshlash &rarr;</button>
+    </div>
+  </div>
+
+  <!-- 2. ASOSIY 1:1 IELTS / MULTILEVEL WRITING INTERFEYSI -->
+  <div id="exam-screen" class="exam-shell hidden">
+    <!-- Top Bar (IELTS Computer-Delivered Style) -->
+    <header class="ielts-topbar">
+      <div class="topbar-left">
+        <span class="candidate-badge" id="hdr-student">O'quvchi</span>
+        <span class="exam-badge" id="hdr-exam-type">IELTS Writing</span>
+      </div>
+
+      <div class="topbar-center">
+        <div class="timer-box" id="timer-box">
+          <span class="timer-icon">⏱</span>
+          <span id="timer-display">60:00</span>
+        </div>
+        <button type="button" id="toggle-timer-btn" class="icon-btn" title="To'xtatish / Davom ettirish">⏸</button>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" id="change-exam-btn" class="secondary-btn">Imtihonni almashtirish</button>
+        <button type="button" id="submit-exam-btn" class="submit-btn">Jo'natish (Submit)</button>
+      </div>
+    </header>
+
+    <!-- Subheader: Task Title & Instructions -->
+    <div class="ielts-subbar">
+      <div id="subbar-title"><strong>Part 1</strong> — You should spend about 20 minutes on this task.</div>
+      <div class="subbar-actions">
+        <button type="button" id="edit-prompt-btn" class="small-link-btn">✏️ Savolni o'zgartirish</button>
+      </div>
+    </div>
+
+    <!-- Split Pane: Left (Prompt) | Right (Writing Area) -->
+    <main class="split-container">
+      <section class="left-pane">
+        <div class="prompt-card" id="prompt-display"></div>
+        <div id="prompt-editor-box" class="prompt-editor hidden">
+          <label>O'zingizning savol / topshirig'ingizni kiriting:</label>
+          <textarea id="custom-prompt-input" rows="8"></textarea>
+          <div class="prompt-editor-actions">
+            <button type="button" id="save-prompt-btn" class="primary-btn small">Saqlash</button>
+            <button type="button" id="cancel-prompt-btn" class="secondary-btn small">Bekor qilish</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="pane-divider"></div>
+
+      <section class="right-pane">
+        <div class="editor-toolbar">
+          <span class="word-counter">Words: <strong id="word-count">0</strong> <span id="word-target" class="word-target"></span></span>
+          <span class="autosave-status" id="autosave-status">Avto-saqlangan</span>
+        </div>
+        <textarea
+          id="writing-textarea"
+          class="writing-area"
+          placeholder="Javobingizni shu yerga yozing..."
+          spellcheck="false"
+        ></textarea>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Part 1 / Part 2 or Task 1.1 / 1.2 / 2) -->
+    <footer class="ielts-bottombar">
+      <div class="task-tabs" id="task-tabs"></div>
+      <div class="bottom-info">
+        <span>Faqat yozilgan qismlar baholanadi</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 3. NATIJA VA YUKLAB OLISH MODALI -->
+  <div id="result-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="success-icon">✅</div>
+        <h2>Writing muvaffaqiyatli topshirildi!</h2>
+      </div>
+
+      <div class="exam-id-box">
+        <span>Imtihon ID:</span>
+        <strong id="res-exam-id">EXAM-0000</strong>
+        <button type="button" id="copy-id-btn" class="small-btn">Nusxalash</button>
+      </div>
+
+      <p id="res-teacher-status" class="teacher-status"></p>
+
+      <div class="download-actions">
+        <button type="button" id="copy-ai-prompt-btn" class="action-card-btn ai">
+          <span class="btn-title">🤖 AI Baholash Promptini Nusxalash</span>
+          <span class="btn-desc">ChatGPT, Gemini yoki Claude'ga tashlang — xolis va qattiqqo'l baholaydi (faqat yozilgan qismlarni!)</span>
+        </button>
+
+        <button type="button" id="download-ai-txt-btn" class="action-card-btn">
+          <span class="btn-title">⬇️ AI Promptni yuklab olish (.txt)</span>
+          <span class="btn-desc">Fayl ko'rinishida saqlash</span>
+        </button>
+
+        <button type="button" id="download-simple-txt-btn" class="action-card-btn">
+          <span class="btn-title">📄 Oddiy variantni yuklab olish (.txt)</span>
+          <span class="btn-desc">Faqat yozgan matningiz va so'zlar soni</span>
+        </button>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="close-result-btn" class="secondary-btn">Yopish va davom etish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cefr_questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
