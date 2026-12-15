@@ -15,7 +15,10 @@
   <div id="setup-screen" class="setup-overlay">
     <div class="setup-card">
       <div class="setup-header">
-        <div class="logo-badge">WRITING MOCK 1:1</div>
+        <div class="header-badges">
+          <span class="logo-badge">WRITING MOCK 1:1</span>
+          <a href="https://t.me/writing_mockk_bot" target="_blank" class="bot-link-badge">✈️ Telegram Bot: @writing_mockk_bot</a>
+        </div>
         <h1>Qaysi imtihonni topshirasiz?</h1>
         <p>Haqiqiy kompyuter imtihoni muhitida mashq qiling va natijani Telegram bot orqali ustozingizga yuboring.</p>
       </div>
@@ -42,11 +45,11 @@
         <div class="form-row">
           <div class="form-group">
             <label for="student-name">Ismingiz (O'quvchi)</label>
-            <input type="text" id="student-name" placeholder="Masalan: Sardorbek" />
+            <input type="text" id="student-name" name="student_x" autocomplete="off" placeholder="Masalan: Sardorbek" />
           </div>
           <div class="form-group">
             <label for="teacher-username">Ustozingiz Telegram username'i</label>
-            <input type="text" id="teacher-username" placeholder="@ustoz_username" />
+            <input type="text" id="teacher-username" name="teacher_x" autocomplete="off" placeholder="@ustoz_username" />
           </div>
         </div>
         <p class="hint-text">💡 Ustozingiz botga <code>/start</code> bosgan bo'lsa, yozganingiz avtomatik unga boradi. Bo'lmasa ham Imtihon ID orqali botdan olish mumkin.</p>
@@ -74,6 +77,7 @@
       </div>
 
       <div class="topbar-right">
+        <a href="https://t.me/writing_mockk_bot" target="_blank" class="bot-link-badge small">✈️ @writing_mockk_bot</a>
         <button type="button" id="change-exam-btn" class="secondary-btn">Imtihonni almashtirish</button>
         <button type="button" id="submit-exam-btn" class="submit-btn">Jo'natish (Submit)</button>
       </div>

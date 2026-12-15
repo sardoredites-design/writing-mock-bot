@@ -211,9 +211,28 @@ def telegram_bot_loop():
                             "👋 <b>Assalomu alaykum! Writing Mock Platforma botiga xush kelibsiz!</b>\n\n"
                             "👨‍🏫 <b>Ustozlar uchun:</b> Agar o'quvchingiz platformada sizning Telegram username'ingizni "
                             f"(masalan, <code>@{username or 'username'}</code>) kiritsa, yozgan ishlari avtomatik sizga keladi.\n\n"
-                            "🔍 <b>Imtihonni ko'rish uchun:</b> Istalgan <b>Imtihon ID</b> (masalan: <code>EXAM-1234</code>) ni yuboring."
+                            "🔍 <b>Imtihonni ko'rish uchun:</b> Istalgan <b>Imtihon ID</b> (masalan: <code>EXAM-8F3K29</code>) ni yuboring."
                         )
                         tg_request("sendMessage", {"chat_id": chat_id, "text": welcome, "parse_mode": "HTML"})
+                    elif text == "/users" and username == "sardor_damas":
+                        with DATA_LOCK:
+                            users = load_json(USERS_FILE, {})
+                            subs = load_json(SUBMISSIONS_FILE, {})
+                        user_lines = [f"• @{u} ({info.get('first_name', '')})" for u, info in users.items()]
+                        sub_lines = [
+                            f"• <code>{eid}</code> — {s.get('studentName', '')} ({s.get('examType', '')})"
+                            for eid, s in subs.items()
+                        ]
+                        msg_txt = (
+                            f"📊 <b>Bot statistikasi:</b>\n"
+                            f"👥 Foydalanuvchilar: <b>{len(users)}</b>\n"
+                            f"📝 Topshirilgan imtihonlar: <b>{len(subs)}</b>\n\n"
+                            f"<b>Foydalanuvchilar:</b>\n"
+                            + ("\n".join(user_lines) if user_lines else "Hozircha yo'q.")
+                            + "\n\n<b>Oxirgi imtihon ID lari:</b>\n"
+                            + ("\n".join(sub_lines) if sub_lines else "Hozircha yo'q.")
+                        )
+                        tg_request("sendMessage", {"chat_id": chat_id, "text": msg_txt, "parse_mode": "HTML"})
                     elif text:
                         lookup_id = text.upper().strip()
                         if not lookup_id.startswith("EXAM-") and lookup_id.isdigit():

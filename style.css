@@ -6,7 +6,7 @@
   --ok: #22c55e;
   --warn: #eab308;
   --err: #ef4444;
-  --bg-outer: linear-gradient(135deg, #ea580c 0%, #c2410c 50%, #9a3412 100%);
+  --bg-outer: #0b0f19;
   --bg-inner: #0b0f19;
   --bg-card: #111827;
   --bg-elevated: #1e293b;
@@ -23,11 +23,13 @@
 
 body {
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--bg-outer);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-inner);
   color: var(--text);
   height: 100vh;
   overflow: hidden;
-  padding: 12px;
+  padding: 0;
   font-size: 15px;
 }
 
@@ -76,6 +78,15 @@ body {
   margin-bottom: 26px;
 }
 
+.header-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
 .logo-badge {
   display: inline-flex;
   align-items: center;
@@ -88,7 +99,30 @@ body {
   letter-spacing: 1.2px;
   padding: 5px 14px;
   border-radius: 999px;
-  margin-bottom: 12px;
+}
+
+.bot-link-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.bot-link-badge:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.bot-link-badge.small {
+  padding: 6px 12px;
+  font-size: 12px;
 }
 
 .setup-header h1 {
@@ -252,12 +286,11 @@ body {
 .exam-shell {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 24px);
+  height: 100vh;
   background: var(--bg-inner);
-  border-radius: 22px;
-  border: 1px solid var(--line);
+  border-radius: 0;
+  border: none;
   overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
 }
 
 .ielts-topbar {

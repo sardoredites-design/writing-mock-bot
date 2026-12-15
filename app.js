@@ -274,10 +274,12 @@ submitExamBtn.addEventListener("click", async () => {
   submitExamBtn.textContent = "Yuborilmoqda...";
 
   try {
-    const apiUrl =
-      window.location.protocol === "file:"
-        ? "http://localhost:8080/api/submit"
-        : "/api/submit";
+    const isLocal =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    const apiUrl = isLocal
+      ? "/api/submit"
+      : "https://writing-mock-bot.onrender.com/api/submit";
     const res = await fetch(apiUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
